@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Data Annotation Tool</title>
+<style>
+body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+.box { background: white; padding: 20px; border-radius: 10px; }
+button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; }
+input, select { padding: 10px; width: 90%; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>AI Data Annotation Tool</h2>
+<p>Upload Image & Label it for ML Training</p>
+<input type="file" id="imageInput" accept="image/*"><br>
+<img id="preview" width="300"><br>
+<select id="label">
+<option>Cat</option>
+<option>Dog</option>
+<option>Person</option>
+<option>Car</option>
+</select><br><br>
+<button onclick="saveLabel()">Save Label</button>
+<button onclick="exportData()">Export JSON</button>
+<p id="output"></p>
+</div>
+<script>
+let labels = [];
+function saveLabel(){
+  let l = document.getElementById('label').value;
+  labels.push({label: l});
+  document.getElementById('output').innerText = "Saved: " + l;
+}
+function exportData(){
+  let data = JSON.stringify(labels, null, 2);
+  let blob = new Blob([data], {type: "application/json"});
+  let a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = "dataset.json";
+  a.click();
+}
+document.getElementById('imageInput').addEventListener('change', function(e){
+  let reader = new FileReader();
+  reader.onload = function(){
+    document.getElementById('preview').src = reader.result;
+  }
+  reader.readAsDataURL(e.target.files[0]);
+});
+</script>
+</body>
+</html>
